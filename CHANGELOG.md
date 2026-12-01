@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/container-registry/healthprobe/compare/v1.0.1...v1.0.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** Build With Go 1.27.4 ([#18](https://github.com/container-registry/healthprobe/issues/18)) ([6b332d2](https://github.com/container-registry/healthprobe/commit/6b332d2979d83f6fe9a26624d53b7e27f5d5486b))
+
 ## [1.0.1](https://github.com/container-registry/healthprobe/compare/v1.0.0...v1.0.1) (2026-10-30)
 
 
