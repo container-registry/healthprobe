@@ -54,7 +54,10 @@ runs:
           exit 1
         fi
 
-        curl -fsSL "${base}/${archive}" -o "${tool_dir}/${archive}"
+        # GitHub release downloads sometimes fail with bursts of 5xx or with codes
+        # curl does not retry by default (e.g. 618), so retry every error with a delay.
+        curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 --retry-max-time 60 \
+          --connect-timeout 15 --max-time 30 "${base}/${archive}" -o "${tool_dir}/${archive}"
 
         # macOS runners ship shasum but not sha256sum.
         if command -v sha256sum >/dev/null 2>&1; then
