@@ -29,8 +29,8 @@ jobs:
           set -euo pipefail
           . ./versions.env
           url="https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
-          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 \
-            --connect-timeout 15 --max-time 120 "$url" -o /tmp/actionlint.tar.gz
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 --retry-max-time 60 \
+            --connect-timeout 15 --max-time 30 "$url" -o /tmp/actionlint.tar.gz
           echo "${ACTIONLINT_SHA256_LINUX_AMD64}  /tmp/actionlint.tar.gz" | sha256sum -c -
           tar -xzf /tmp/actionlint.tar.gz -C /usr/local/bin --no-same-owner actionlint
 
@@ -200,8 +200,8 @@ jobs:
           . ./versions.env
           pip install --disable-pip-version-check "yamllint==${YAMLLINT_VERSION}"
           url="https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
-          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 \
-            --connect-timeout 15 --max-time 120 "$url" -o /tmp/actionlint.tar.gz
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 --retry-max-time 60 \
+            --connect-timeout 15 --max-time 30 "$url" -o /tmp/actionlint.tar.gz
           echo "${ACTIONLINT_SHA256_LINUX_AMD64}  /tmp/actionlint.tar.gz" | sha256sum -c -
           tar -xzf /tmp/actionlint.tar.gz -C /usr/local/bin --no-same-owner actionlint
 
